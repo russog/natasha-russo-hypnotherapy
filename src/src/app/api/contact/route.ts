@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getReviewSpamSignals } from "@/lib/contactSpam";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
 const contactFormErrorMessage =
     "We’re sorry, your message could not be sent. Please try again, or contact Natasha directly by email.";
 
-const contactApiVersion = "deliver-complete-submissions-2026-09-21";
+const contactApiVersion = "ignore-autofill-only-honeypot-2026-12-07";
 const minimumSubmitTimeMs = 2500;
 const rateLimitWindowMs = 15 * 60 * 1000;
 const rateLimitMaxSubmissions = 5;
@@ -164,15 +165,20 @@ export async function POST(req: Request) {
             );
         }
 
-        const spamSignals = [
+        const honeypotSignals = [
             formData.get("company") ? "Hidden company field was filled" : null,
             formData.get("website") ? "Hidden website field was filled" : null,
+        ].filter((signal): signal is string => Boolean(signal));
+
+        const independentSpamSignals = [
             getSubmitTimingSignal(formData.get("formStartedAt"), now),
             isRateLimited(ip, now) ? "High number of recent submissions from this IP" : null,
             isConservativeDuplicateSpam({ email: email.toLowerCase(), ip, messageKey, now })
                 ? "Repeated matching message pattern"
                 : null,
         ].filter((signal): signal is string => Boolean(signal));
+
+        const spamSignals = getReviewSpamSignals(honeypotSignals, independentSpamSignals);
 
         const RESEND_API_KEY = process.env.RESEND_API_KEY;
         const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL;
