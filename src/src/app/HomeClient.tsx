@@ -193,7 +193,8 @@ export function HomeClient() {
                             Support for adults experiencing anxiety, overthinking, or self-doubt.
                         </h1>
                         <p className="mt-6 max-w-lg text-lg leading-7 text-[#524D45]">
-                            Helping people understand and gradually change the patterns that keep unhelpful cycles going.
+                            You might be getting on with daily life, but still find yourself replaying conversations,
+                            second-guessing decisions or struggling to switch off.
                         </p>
                         <p className="mt-3 max-w-lg text-base leading-7 text-[#615B52]">
                             A thoughtful integration of cognitive-behavioural therapy, hypnotherapy, and mindfulness
@@ -203,7 +204,7 @@ export function HomeClient() {
                             href="/contact"
                             className="mt-8 inline-flex items-center gap-2 rounded-sm bg-[#4F5A54] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[0_16px_34px_rgba(48,55,50,0.18)]"
                         >
-                            Book a free 20-minute chat <FiChevronRight aria-hidden />
+                            Request a free 20-minute chat <FiChevronRight aria-hidden />
                         </Link>
                         <Link
                             href="/free-relaxation-audio"

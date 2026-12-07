@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ContactForm } from "@/app/contact/ContactForm";
 import type { Metadata } from "next";
 
@@ -25,28 +24,14 @@ export default function ContactStylePreview() {
                     </h1>
                     <div className="mt-8 space-y-5">
                         <p className={textClass}>
-                            If you&apos;re considering hypnotherapy and would like to ask a few questions, you&apos;re very
-                            welcome to get in touch.
-                        </p>
-                        <p className={textClass}>
-                            This is simply a space to make initial contact — there&apos;s no obligation to book, and no
-                            need to have everything worked out yet.
-                        </p>
-                        <p className={textClass}>
-                            I&apos;m happy to briefly discuss what you&apos;re dealing with, how cognitive behavioural
-                            hypnotherapy works, and whether this approach feels like a good fit for you.
+                            You&apos;re welcome to ask a question or request a free 20-minute introductory chat. A sentence
+                            or two is enough to get started. If you&apos;d like a chat, I&apos;ll reply to arrange a time. There&apos;s
+                            no obligation to book a session.
                         </p>
                     </div>
 
                     <div className="mt-10 border-t border-[#D8D1C6] pt-6 text-sm leading-6 text-[#5B554D]">
-                        <p>Free 20-minute initial chat available.</p>
-                        <p className="mt-3">
-                            You can also listen to a{" "}
-                            <Link href="/free-relaxation-audio" className="font-semibold no-underline">
-                                free relaxation audio
-                            </Link>.
-                        </p>
-                        <p className="mt-3">
+                        <p>
                             Email:{" "}
                             <a href="mailto:contact@natasharussohypnotherapy.co.uk" className="break-all font-semibold no-underline">
                                 contact@natasharussohypnotherapy.co.uk
